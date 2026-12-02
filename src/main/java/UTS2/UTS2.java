@@ -25,7 +25,7 @@ public class UTS2 {
         uangKeluar = new double[i];
         uangKeluarKategori = new int[i];
         total = new double[i];
-
+        System.out.println("Halo");
         System.out.println("MENU");// tampilkan judul menu
         do {// lakukan perintah menu minimal sekali lalu cek kondisi while
             System.out.println(
