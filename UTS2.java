@@ -16,16 +16,15 @@ public class UTS2 {
     public static void main(String[] args) {// tambahkan psvm
         int pilihan, i = 0;// tambahkan variabel pilihan untuk menu, a sampai e untuk menghitung 
         //kategori usia, dan N untuk jumlah data
-        double uangMasuk = 0;// tambahkan variabel
+        double uangMasuk = 0, total = 0;// tambahkan variabel
         //bertipe double untuk menyimpan data usia, jumlah data, jumlah kuadrat, rata-rata, variansi, dan deviasi standar
 
-        double[] uangKeluar, total;
+        double[] uangKeluar;
         int[] uangKeluarKategori;
 
         uangKeluar = new double[i];
-        uangKeluarKategori = new int[i];
-        total = new double[i];
-
+        uangKeluarKategori = new int[i];      
+        System.out.println("Halo");
         System.out.println("MENU");// tampilkan judul menu
         do {// lakukan perintah menu minimal sekali lalu cek kondisi while
             System.out.println(
@@ -53,7 +52,7 @@ public class UTS2 {
 
                         uangKeluar[i] = Pengeluaran(uangMasuk);
                         uangKeluarKategori[i] = PengeluaranKategori();
-                        total[i] = pengurangan(uangMasuk, uangKeluar[i]);
+                        total = total + pengurangan(uangMasuk, uangKeluar[i]);
 
                     }
                     break;
@@ -63,7 +62,7 @@ public class UTS2 {
                     break;
 
                 case 4:
-                    sisaPengeluaran();
+                    sisaPengeluaran(total);
                     break;
 
                 case 5:
@@ -125,12 +124,14 @@ public class UTS2 {
 
     }
 
-    static void sisaPengeluaran() {
-
+    static void sisaPengeluaran(double total) {
+            System.out.println("Sisa Pengeluaran anda adalah :" +total);
     }
 
     static void hapusPengeluaran() {
 
+        
+        
     }
 
     static double pengurangan(double uangMasuk, double uangKeluar) {
