@@ -53,6 +53,7 @@ public class UTS2 {
                         uangKeluar[i] = Pengeluaran(uangMasuk);
                         uangKeluarKategori[i] = PengeluaranKategori();
                         total = total + pengurangan(uangMasuk, uangKeluar[i]);
+                        i++;
 
                     }
                     break;
@@ -62,7 +63,7 @@ public class UTS2 {
                     break;
 
                 case 4:
-                    sisaPengeluaran(total);
+                    sisaPengeluaran(uangMasuk - total);
                     break;
 
                 case 5:
