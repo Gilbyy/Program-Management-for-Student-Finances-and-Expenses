@@ -52,7 +52,7 @@ public class UTS2 {
 
                         uangKeluar[i] = Pengeluaran(uangMasuk);
                         uangKeluarKategori[i] = PengeluaranKategori();
-                        total = total +total + uangKeluar[i];
+                        total = total + uangKeluar[i];
                         i++;
 
                     }
