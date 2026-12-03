@@ -37,14 +37,14 @@ public class UTS2 {
                 case 2:// masukkan pengeluaran
 
                     if (uangMasuk <= 0) {// jika jumlah data belum dimasukkan
-                        System.out.println("Masukkan data terlebih dahulu");
-                        System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
+                        System.out.println("Masukkan data terlebih dahulu");// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
 
                         uangKeluar[i] = Pengeluaran(uangMasuk);
                         uangKeluarKategori[i] = PengeluaranKategori();
-                        total = total - pengurangan(uangMasuk, uangKeluar[i]);
+                        total = total + uangKeluar[i];
                         i++;
+
                     }
                     break;
 
