@@ -45,7 +45,7 @@ public class UTS2 {
 
                         uangKeluar[i] = Pengeluaran(uangMasuk);
                         uangKeluarKategori[i] = PengeluaranKategori();
-                        total = total - pengurangan(uangMasuk, uangKeluar[i]);
+                        total = total + uangKeluar[i];
                         i++;
                     }
                     break;
@@ -56,7 +56,7 @@ public class UTS2 {
                         System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
                         for (int j = 0; j < i; j++) {
-                            riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], i);
+                            riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], j);
                         }
 
                         break;
@@ -68,7 +68,7 @@ public class UTS2 {
                         System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
 
-                        sisaPengeluaran(total);
+                        sisaPengeluaran(uangMasuk - total);
                         break;
                     }
                 case 5:// hapus pengeluaran 
