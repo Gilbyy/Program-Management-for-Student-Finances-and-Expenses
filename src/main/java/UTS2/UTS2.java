@@ -122,7 +122,7 @@ public class UTS2 {
 
         System.out.println("Kategori Pengeluaran");
         System.out.println("1. Transportasi  2. Makan  3. Utilitas  4. Lain-lain");
-
+System.out.println("===".repeat(30));
         System.out.println("Masukkan Kategori Pengeluaran anda:");
         kategori = input.nextInt();
 
@@ -130,13 +130,31 @@ public class UTS2 {
     }
 
     static void riwayatPengeluaran(double uangKeluar, int uangKeluarKategori, int n) {
-
+        System.out.println("===".repeat(30));
         System.out.println(" Tabel Riwayat Pengeluaran");
         System.out.println("===".repeat(30));
 
         System.out.print("Uang Keluar ke " + (n + 1) + " adalah :" + uangKeluar);
-        System.out.println(" dengan Kategori :" + uangKeluarKategori);
-        System.out.println("");
+        System.out.print(" dengan Kategori :");
+
+        switch (uangKeluarKategori) {
+            case 1:
+                System.out.println("Transportasi");
+
+                break;
+
+            case 2:
+                System.out.println("Makan");
+                break;
+            case 3:
+                System.out.println("Utilitas");
+                break;
+           
+            default:
+                System.out.println("Lain lain ");
+        }
+
+        System.out.println();
 
     }
 
