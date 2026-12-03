@@ -7,7 +7,7 @@ public class UTS2 {
     static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {// tambahkan psvm
-        int pilihan, i = 0;// tambahkan variabel pilihan untuk menu, a sampai e untuk menghitung 
+        int pilihan, i = 0, putar = 0;// tambahkan variabel pilihan untuk menu, a sampai e untuk menghitung 
         //kategori usia, dan N untuk jumlah data
         double uangMasuk = 0, total = 0;// tambahkan variabel
         //bertipe double untuk menyimpan data usia, jumlah data, jumlah kuadrat, rata-rata, variansi, dan deviasi standar
@@ -44,7 +44,7 @@ public class UTS2 {
                     } else {// jika data sudah tersedia
                         uangKeluar[i] = Pengeluaran(uangMasuk);
                         uangKeluarKategori[i] = PengeluaranKategori();
-                        int putar = 0;
+                        
                         if (putar == 0) {
                             total = uangMasuk - uangKeluar[i];putar++;
                         } else {
@@ -172,6 +172,5 @@ public class UTS2 {
     }
 
 }
-
 
 
