@@ -11,14 +11,15 @@ public class UTS2 {
         //kategori usia, dan N untuk jumlah data
         double uangMasuk = 0, total = 0;// tambahkan variabel
         //bertipe double untuk menyimpan data usia, jumlah data, jumlah kuadrat, rata-rata, variansi, dan deviasi standar
-
+        int batas = 100;
         double[] uangKeluar;
         int[] uangKeluarKategori;
 
-        uangKeluar = new double[i];
-        uangKeluarKategori = new int[i];
+        uangKeluar = new double[batas];
+        uangKeluarKategori = new int[batas];
         System.out.println("Halo");
         System.out.println("MENU");// tampilkan judul menu
+
         do {// lakukan perintah menu minimal sekali lalu cek kondisi while
             System.out.println(
                     "1. Memasukkan Pemasukan Bulanan anda\n"
@@ -42,21 +43,28 @@ public class UTS2 {
                         System.out.println("Masukkan data terlebih dahulu");
                         System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
-
                         uangKeluar[i] = Pengeluaran(uangMasuk);
                         uangKeluarKategori[i] = PengeluaranKategori();
-                        total = total + uangKeluar[i];
+
+                        if (total == 0) {
+                            total = uangMasuk - uangKeluar[i];
+                        } else {
+                            total = total - uangKeluar[i];
+                        }
                         i++;
                     }
                     break;
 
                 case 3:// tampilkan riwayat
+                    System.out.println("===".repeat(30));
+                    System.out.println(" Tabel Riwayat Pengeluaran");
+                    System.out.println("===".repeat(30));
                     if (uangMasuk <= 0) {// jika jumlah data belum dimasukkan
                         System.out.println("Masukkan data terlebih dahulu");
                         System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
                         for (int j = 0; j < i; j++) {
-                            riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], j);
+                            riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], i);
                         }
 
                         break;
@@ -68,7 +76,7 @@ public class UTS2 {
                         System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
 
-                        sisaPengeluaran(uangMasuk - total);
+                        sisaPengeluaran(total);
                         break;
                     }
                 case 5:// hapus pengeluaran 
@@ -76,17 +84,13 @@ public class UTS2 {
                         System.out.println("Masukkan data terlebih dahulu");
                         System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
-
                         hapusPengeluaran();
                         break;
                     }
-
                 case 6:
                     System.out.println("Terimakasih");
                     break;
-
             }
-
             if (pilihan > 6 || pilihan < 1) {// jika pilihan lebih dari 5 atau kurang dari 1
                 System.out.println("Berikan pilihan anda dengan benar");// tampilkan pesan bahwa pilihan menu tidak valid
             }
@@ -110,19 +114,19 @@ public class UTS2 {
 
         double uangKeluar;
 
-        System.out.println("Masukkan Pengeluaran anda:");
+        System.out.print("Masukkan Pengeluaran anda:");
         uangKeluar = input.nextDouble();
-
+        System.out.println("Data diterima");
+        System.out.println();
         return uangKeluar;
 
     }
 
     static int PengeluaranKategori() {
         int kategori;
-
         System.out.println("Kategori Pengeluaran");
         System.out.println("1. Transportasi  2. Makan  3. Utilitas  4. Lain-lain");
-System.out.println("===".repeat(30));
+        System.out.println("===".repeat(30));
         System.out.println("Masukkan Kategori Pengeluaran anda:");
         kategori = input.nextInt();
 
@@ -130,12 +134,9 @@ System.out.println("===".repeat(30));
     }
 
     static void riwayatPengeluaran(double uangKeluar, int uangKeluarKategori, int n) {
-        System.out.println("===".repeat(30));
-        System.out.println(" Tabel Riwayat Pengeluaran");
-        System.out.println("===".repeat(30));
 
         System.out.print("Uang Keluar ke " + (n + 1) + " adalah :" + uangKeluar);
-        System.out.print(" dengan Kategori :");
+        System.out.print(" dengan Kategori : ");
 
         switch (uangKeluarKategori) {
             case 1:
@@ -149,17 +150,19 @@ System.out.println("===".repeat(30));
             case 3:
                 System.out.println("Utilitas");
                 break;
-           
+
             default:
                 System.out.println("Lain lain ");
         }
 
+        System.out.println();
         System.out.println();
 
     }
 
     static void sisaPengeluaran(double total) {
         System.out.println("Sisa Pengeluaran anda adalah :" + total);
+        System.out.println();
     }
 
     static void hapusPengeluaran() {
@@ -167,10 +170,5 @@ System.out.println("===".repeat(30));
         // riwayat sedang di kerjakan
     }
 
-    static double pengurangan(double uangMasuk, double uangKeluar) {
-
-        return (uangMasuk - uangKeluar);
-
-    }
-
 }
+
