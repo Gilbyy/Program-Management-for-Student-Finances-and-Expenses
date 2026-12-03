@@ -54,11 +54,10 @@ public class UTS2 {
                         System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
                         for (int j = 0; j < i; j++) {
-                            riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], i);
+                            riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], j);
                         }
-
-                        break;
                     }
+                    break;  
 
                 case 4:// tampilkan sisa
                     if (uangMasuk <= 0) {// jika jumlah data belum dimasukkan
@@ -68,8 +67,8 @@ public class UTS2 {
 
                         sisaPengeluaran(uangMasuk - total);
                     
-                        break;
                     }
+                    break;
                 case 5:// hapus pengeluaran 
                     if (uangMasuk <= 0) {// jika jumlah data belum dimasukkan
                         System.out.println("Masukkan data terlebih dahulu");
@@ -77,8 +76,8 @@ public class UTS2 {
                     } else {// jika data sudah tersedia
 
                         hapusPengeluaran();
-                        break;
                     }
+                    break;
 
                 case 6:
                     System.out.println("Terimakasih");
@@ -129,10 +128,10 @@ public class UTS2 {
     }
 
     static void riwayatPengeluaran(double uangKeluar, int uangKeluarKategori, int n) {
-
+      if (n == 0) {
         System.out.println(" Tabel Riwayat Pengeluaran");
         System.out.println("===".repeat(30));
-
+       } 
         System.out.print("Uang Keluar ke " + (n + 1) + " adalah :" + uangKeluar);
         System.out.println(" dengan Kategori :" + uangKeluarKategori);
         System.out.println("");
