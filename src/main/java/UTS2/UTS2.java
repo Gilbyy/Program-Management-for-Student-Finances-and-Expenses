@@ -46,7 +46,7 @@ public class UTS2 {
                         uangKeluarKategori[i] = PengeluaranKategori();
                         int putar = 0;
                         if (putar == 0) {
-                            total = uangMasuk - uangKeluar[i];
+                            total = uangMasuk - uangKeluar[i];putar++;
                         } else {
                             total = total - uangKeluar[i];
                         }
@@ -66,8 +66,8 @@ public class UTS2 {
                             riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], i);
                         }
 
-                        break;
-                    }
+                       
+                    } break;
 
                 case 4:// tampilkan sisa
                     if (uangMasuk <= 0) {// jika jumlah data belum dimasukkan
@@ -133,7 +133,7 @@ public class UTS2 {
     }
 
     static void riwayatPengeluaran(double uangKeluar, int uangKeluarKategori, int n) {
-
+        
         System.out.print("Uang Keluar ke " + (n + 1) + " adalah :" + uangKeluar);
         System.out.print(" dengan Kategori : ");
 
@@ -172,5 +172,6 @@ public class UTS2 {
     }
 
 }
+
 
 
