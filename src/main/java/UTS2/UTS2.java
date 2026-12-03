@@ -19,7 +19,6 @@ public class UTS2 {
         uangKeluarKategori = new int[batas];
         System.out.println("Halo");
         System.out.println("MENU");// tampilkan judul menu
-
         do {// lakukan perintah menu minimal sekali lalu cek kondisi while
             System.out.println(
                     "1. Memasukkan Pemasukan Bulanan anda\n"
@@ -45,8 +44,8 @@ public class UTS2 {
                     } else {// jika data sudah tersedia
                         uangKeluar[i] = Pengeluaran(uangMasuk);
                         uangKeluarKategori[i] = PengeluaranKategori();
-
-                        if (total == 0) {
+                        int putar = 0;
+                        if (putar == 0) {
                             total = uangMasuk - uangKeluar[i];
                         } else {
                             total = total - uangKeluar[i];
@@ -166,9 +165,12 @@ public class UTS2 {
     }
 
     static void hapusPengeluaran() {
-        System.out.println("Riwayat telah dihapus");
+
         // riwayat sedang di kerjakan
+        System.out.println("Riwayat telah dihapus");
+
     }
 
 }
+
 
