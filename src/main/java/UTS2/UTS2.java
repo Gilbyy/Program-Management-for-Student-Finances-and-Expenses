@@ -25,7 +25,7 @@ public class UTS2 {
                     + "2. Masukkan Pengeluaran Anda\n"
                     + "3. Riwayat Pengeluaran per Kategori\n"
                     + "4. Sisa Pengeluaran \n"
-                    + "5. Hapus Pengeluaran \n"
+                    + "5. Hapus Pengeluaran terakhir \n"
                     + "6. Keluar");// tampilkan seluruh pilihan menu
 
             System.out.print("Pilih menu: ");// tampilkan perintah untuk meminta pilihan user
@@ -86,7 +86,7 @@ public class UTS2 {
                     }else if (i == 0) {  // Mengecek apakah ada pengeluaran yang bisa dihapus
                        System.out.println("Belum ada pengeluaran");
                     }else { // Memanggil method untuk mengambil nominal pengeluaran terakhir
-                       total = total + hapusPengeluaran(uangKeluar, i); // Nominal yang diambil ditambahkan kembali ke saldo
+                       total = total + hapusPengeluaranTerakhir(uangKeluar, i); // Nominal yang diambil ditambahkan kembali ke saldo
                        i--; // Mengurangi jumlah data pengeluaran sebanyak satu
                     }
                     break;
@@ -189,7 +189,7 @@ public class UTS2 {
     }
 
      // Method untuk mengambil nominal pengeluaran terakhir
-    static double hapusPengeluaran(double[] uangKeluar, int i) {
+    static double hapusPengeluaranTerakhir(double[] uangKeluar, int i) {
          // Menampilkan pesan bahwa pengeluaran berhasil dihapus
         System.out.println("Pengeluaran berhasil dihapus");
          // Mengambil nominal pengeluaran terakhir dan mengirimkannya kembali
