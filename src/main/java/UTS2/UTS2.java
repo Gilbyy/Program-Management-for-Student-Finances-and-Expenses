@@ -78,14 +78,18 @@ public class UTS2 {
                         sisaPengeluaran(total);
                         break;
                     }
-                case 5:// hapus pengeluaran 
-                    if (uangMasuk <= 0) {// jika jumlah data belum dimasukkan
-                        System.out.println("Masukkan data terlebih dahulu");
-                        System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
-                    } else {// jika data sudah tersedia
-                        hapusPengeluaran();
-                        break;
+               case 5:
+                    // Mengecek apakah uang bulanan sudah dimasukkan
+                   if (uangMasuk <= 0) {
+                       System.out.println("Uang bulanan belum dimasukkan");
+                       System.out.println ();
+                    }else if (i == 0) {  // Mengecek apakah ada pengeluaran yang bisa dihapus
+                       System.out.println("Belum ada pengeluaran");
+                    }else { // Memanggil method untuk mengambil nominal pengeluaran terakhir
+                       total = total + hapusPengeluaran(uangKeluar, i); // Nominal yang diambil ditambahkan kembali ke saldo
+                       i--; // Mengurangi jumlah data pengeluaran sebanyak satu
                     }
+                    break;
                 case 6:
                     System.out.println("Terimakasih");
                     break;
@@ -184,11 +188,12 @@ public class UTS2 {
         System.out.println();
     }
 
-    static void hapusPengeluaran() {
-
-        // riwayat sedang di kerjakan
-        System.out.println("Riwayat telah dihapus");
-
+     // Method untuk mengambil nominal pengeluaran terakhir
+    static double hapusPengeluaran(double[] uangKeluar, int i) {
+         // Menampilkan pesan bahwa pengeluaran berhasil dihapus
+        System.out.println("Pengeluaran berhasil dihapus");
+         // Mengambil nominal pengeluaran terakhir dan mengirimkannya kembali
+        return uangKeluar[i - 1];
     }
 
 }
