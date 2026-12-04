@@ -63,7 +63,7 @@ public class UTS2 {
                         System.out.println();// tampilkan pesan untuk meminta user memasukkan data terlebih dahulu
                     } else {// jika data sudah tersedia
                         for (int j = 0; j < i; j++) {
-                            riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], i);
+                            riwayatPengeluaran(uangKeluar[j], uangKeluarKategori[j], j);
                         }
 
                        
@@ -104,6 +104,11 @@ public class UTS2 {
         do {// lakukan perintah ini minimal sekali lalu cek kondisi while
             System.out.print("Masukkan uang bulanan anda terima : ");// tampilkan perintah untuk meminta jumlah data
             uangMasuk = input.nextInt();// masukkan jumlah data dari user ke variabel N dengan tipe integer
+            if (uangMasuk <= 0) {
+                System.out.println("Angka yang diberikkan tidak boleh bernilai negatif!!");
+                System.out.println("===".repeat(30));
+                System.out.println("");
+            }
         } while (uangMasuk <= 0);// jika N kurang dari atau sama dengan 0 maka ulangi input jumlah data
 
         return uangMasuk;
@@ -112,22 +117,37 @@ public class UTS2 {
     static double Pengeluaran(double uangMasuk) {
 
         double uangKeluar;
-
-        System.out.print("Masukkan Pengeluaran anda:");
-        uangKeluar = input.nextDouble();
-        System.out.println("Data diterima");
-        System.out.println();
+        do { 
+            System.out.print("Masukkan Pengeluaran anda:");
+            uangKeluar = input.nextDouble();
+            if (uangKeluar <=0 ){
+                System.out.println("Angka yang diberikan tidak boleh bernilai negatif!!");
+                System.out.println("===".repeat(30));
+                System.out.println("");
+                System.out.println("");
+            }
+        } while (uangKeluar <= 0);
+        
+        
         return uangKeluar;
 
     }
 
     static int PengeluaranKategori() {
         int kategori;
-        System.out.println("Kategori Pengeluaran");
-        System.out.println("1. Transportasi  2. Makan  3. Utilitas  4. Lain-lain");
-        System.out.println("===".repeat(30));
-        System.out.println("Masukkan Kategori Pengeluaran anda:");
-        kategori = input.nextInt();
+        do{
+            System.out.println("Kategori Pengeluaran");
+            System.out.println("1. Transportasi  2. Makan  3. Utilitas  4. Lain-lain");
+            System.out.println("===".repeat(30));
+            System.out.println("Masukkan Kategori Pengeluaran anda:");
+            kategori = input.nextInt();
+            if ( kategori <=0 || kategori >= 5 ){
+                System.out.println("Masukkan angka yang valid !!");
+                System.out.println("===".repeat(30));
+                System.out.println("");
+            }
+        }while( kategori <=0 || kategori >= 5 );
+        
 
         return kategori;
     }
