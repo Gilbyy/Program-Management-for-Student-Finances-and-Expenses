@@ -138,17 +138,25 @@ public class UTS2A{
                     totalPengeluaran(sisaPengeluaran);}
                     break;
                     
-                    case 7:totalPengeluaranPerKategori(uangKeluar, uangKeluarKategori, i);break;
+                    case 7:
+    if (uangMasuk <= 0) {
+        System.out.println("Masukkan data terlebih dahulu");
+    } else if (i == 0) {
+        System.out.println("Belum ada pengeluaran");
+    } else {
+        totalPengeluaranPerKategori(uangKeluar, uangKeluarKategori, i);
+    }
+    break;
             }
             
             
             
             
-            if (pilihan > 6 || pilihan < 0) {// jika pilihan lebih dari 5 atau kurang dari 1
+            if (pilihan > 7 || pilihan < 0) {// jika pilihan lebih dari 5 atau kurang dari 1
                 System.out.println("Berikan pilihan anda dengan benar");// tampilkan pesan bahwa pilihan menu tidak valid
             }
 
-        } while (pilihan != 0);// ulangi menu selama pilihan tidak sama dengan 5
+        } while (pilihan != 0 );// ulangi menu selama pilihan tidak sama dengan 5
     }
 
     static double Pemasukan() {
@@ -174,6 +182,7 @@ public class UTS2A{
         do { 
             System.out.print("Masukkan Pengeluaran anda:");
             uangKeluar = input.nextDouble();
+            input.nextLine();
             if (uangKeluar <=0 ){
                 System.out.println("Angka yang diberikan tidak boleh bernilai 0 atau negatif!!");
                 System.out.println("===".repeat(30));
@@ -270,29 +279,27 @@ public class UTS2A{
             for (int i = 0; i < n; i++)  { 
                 switch (uangKeluarKategori[i]) {
             case 1:
-                 Transportasi = uangKeluar[i];
+                 Transportasi += uangKeluar[i];
                 break;
             case 2:
-                Makan = uangKeluar[i];
+                Makan += uangKeluar[i];
                 break;
                 
             case 3:
-                Utilitas = uangKeluar[i];
+                Utilitas += uangKeluar[i];
                 break;
                              
-            default: Lainlain = uangKeluar[i];break;
+            default: Lainlain += uangKeluar[i];break;
                 
-        }
+        }}
                 System.out.println("Pengeluaran untuk Transprotasi anda adalah : "+Transportasi);
                 System.out.println("Pengeluaran untuk Makan anda adalah : "+Makan);
                 System.out.println("Pengeluaran untuk Utilitas anda adalah : "+Utilitas);
                  System.out.println("Pengeluaran untuk Lain lain anda adalah : "+Lainlain);
-    }}
+    }
     
     
     
     
    
 }
-
-
