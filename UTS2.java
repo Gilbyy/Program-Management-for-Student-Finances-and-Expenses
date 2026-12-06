@@ -284,7 +284,7 @@ input.nextLine();//  untuk menghapus enter
                     break;// keluar dari switch
             }// kurung kurawal penutup switch
         }// kurung kurawal penutup perulangan for, sehingga keempat println di bawahnya hanya dijalankan satu kali setelah semua pengeluaran dijumlahkan
-        System.out.println("Pengeluaran untuk Transprotasi anda adalah : " + Transportasi);// tampilkan pengeluaran kategori Transportasi (pada teks tertulis Transprotasi)
+        System.out.println("Pengeluaran untuk Transportasi anda adalah : " + Transportasi);// tampilkan pengeluaran kategori Transportasi 
         System.out.println("Pengeluaran untuk Makan anda adalah : " + Makan);// tampilkan pengeluaran kategori Makan
         System.out.println("Pengeluaran untuk Utilitas anda adalah : " + Utilitas);// tampilkan pengeluaran kategori Utilitas
         System.out.println("Pengeluaran untuk Lain lain anda adalah : " + Lainlain);// tampilkan pengeluaran kategori Lain lain
